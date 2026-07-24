@@ -1,0 +1,21 @@
+# Core mage_flow package (Microsoft's official pipeline code).
+# Install this SEPARATELY with --no-deps, then the pinned deps below:
+#   pip install "git+https://github.com/microsoft/Mage.git#subdirectory=mage_flow" --no-deps
+#
+# Pinned dependency set matching Microsoft's tested versions
+# (see microsoft/Mage-Flow-Base README "Recommended for reproducibility").
+torch>=2.10
+torchvision
+transformers>=5.3,<5.6
+diffusers==0.38.0
+accelerate
+safetensors
+huggingface_hub
+einops
+pydantic
+pillow>=12.3
+loguru
+
+# Optional: enables the fp8_e4m3 / fp8_e5m2 quantization option on
+# MageFlowLoader. Skip if you only plan to use dtype=bfloat16/float16.
+torchao
